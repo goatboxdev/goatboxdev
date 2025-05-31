@@ -1,16 +1,30 @@
-## Hi there 👋
+# GoatBox.dev
 
-<!--
-**goatboxdev/goatboxdev** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Secure software. Built to last.**
 
-Here are some ideas to get you started:
+We build tools for power users, independent devs, and IT pros who still believe in:
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- Air gaps over always-on.
+- Flat files over cloud sync.
+- Switches over auto-magic.
+- Ownership over subscriptions.
+
+No bloat.  
+No cloud lock-in.  
+No SaaS dependency.  
+No forced updates.  
+No telemetry.  
+No bullshit.
+
+### Philosophy
+
+We build **offline-first**, **user-controlled**, and **tamper-resistant** software — not products that milk your data or monthly payments.
+
+You shouldn’t need a license key, an internet connection, or a support ticket to use your tools.
+
+---
+
+**Website:** [goatbox.dev](https://goatbox.dev)  
+**Email:** contact@goatbox.dev  
+**Location:** Vermont, USA  
+**Motto:** If it can't run offline, it doesn't run at all.
