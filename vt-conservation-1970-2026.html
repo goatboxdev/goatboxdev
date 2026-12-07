@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vermont 1970 vs 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* VOICE: a sober state-of-the-land audit; truth over talking points.
+   IDEA: a county forester's survey ledger — "then / now / verdict" per resource.
+   PICTURE: one full-width strip of Vermont's 5.89M acres, coloured by conservation class, with 30% and 50% goal marks.
+   COLOUR and TYPE: spruce green dominant, granite grey support, sugar-maple red accent; Libre Franklin + Source Serif 4.
+   LAYOUT: verdict first, acreage strip, ledger table, then sections with point-stating headings, sources last. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#16221c,#e6ece8);--mute:light-dark(#56635c,#9fb0a7);
+--spruce:light-dark(#1f4d36,#5fae84);--deep:light-dark(#143726,#0a120e);--granite:light-dark(#d9ddd9,#2a3530);
+--line:light-dark(#d3d9d5,#2b3a33);--maple:light-dark(#c0392b,#ff6b57);--paper:light-dark(#f3f5f2,#16241d);
+--c1:light-dark(#0f3d27,#3fa56f);--c2:light-dark(#2f7a52,#79c79b);--c3:light-dark(#7fb394,#a9d8bb);--c4:light-dark(#d2b96a,#d8c27a);--c5:light-dark(#e4e7e4,#33403a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,.sans,th,nav,.k{font-family:"Libre Franklin",system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--deep);color:#eef3ef}
+.hero .wrap{display:grid;gap:28px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance;max-width:20ch}
+.lede{font-size:18px;max-width:68ch;color:#cfdad3;margin:0}
+.lede b{color:#fff}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.12;margin:0 0 14px;text-wrap:balance;color:var(--spruce)}
+h3{font-size:17px;margin:22px 0 6px}
+p{max-width:70ch;margin:0 0 14px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);font-size:14px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--paper);outline:2px solid var(--spruce)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+/* acreage strip */
+.strip-box{background:#fff1;border-radius:10px;padding:18px 18px 14px}
+.strip-t{font:600 15px "Libre Franklin",sans-serif;margin:0 0 10px;color:#fff}
+.strip{position:relative;display:flex;height:64px;border-radius:4px;overflow:visible}
+.strip span{display:block;height:100%}
+.goal{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px dashed #fff}
+.goal b{position:absolute;top:-24px;left:-1px;transform:translateX(-50%);font:600 13px "Libre Franklin",sans-serif;white-space:nowrap;color:#fff}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font:14px/1.3 "Libre Franklin",sans-serif;color:#dfe8e2}
+.keyrow i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:#ffffff22;border-radius:8px;overflow:hidden}
+.stat{background:var(--deep);padding:14px 16px}
+.stat .n{font:800 clamp(26px,3.2vw,34px)/1.1 "Libre Franklin",sans-serif;color:#fff;white-space:nowrap}
+.stat .l{font:14px/1.35 "Libre Franklin",sans-serif;color:#b9c8bf}
+/* verdict */
+.verdict{background:var(--paper);border-left:4px solid var(--maple);padding:18px 20px;border-radius:0 8px 8px 0;max-width:80ch}
+.verdict p:last-child{margin:0}
+/* ledger table */
+table{width:100%;border-collapse:collapse;font:15px/1.45 "Libre Franklin",sans-serif}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td:first-child{font-weight:600}
+.tag{display:inline-block;font:600 13px/1 "Libre Franklin",sans-serif;padding:5px 8px;border-radius:4px;white-space:nowrap}
+.better{background:light-dark(#dcefe3,#1d3a2a);color:light-dark(#1f5a3a,#8fe0b0)}
+.worse{background:light-dark(#f8dedb,#3d1f1b);color:light-dark(#9b2a1f,#ff9d8f)}
+.mixed{background:light-dark(#f4ecd2,#3a3420);color:light-dark(#6d5a12,#e8d38a)}
+/* bars */
+.bars{display:grid;gap:10px;max-width:720px;margin:10px 0 20px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font:14px "Libre Franklin",sans-serif}
+.bar .tr{height:18px;background:var(--granite);border-radius:3px;overflow:hidden}
+.bar .tr span{display:block;height:100%;background:var(--spruce);transform-origin:left;animation:grow .9s ease-out both}
+.bar .tr span.red{background:var(--maple)}
+.bar .v{text-align:right;white-space:nowrap;font-weight:600}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.bar .tr span{animation:none}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+.card{border-top:3px solid var(--spruce);padding-top:12px}
+.card.r{border-top-color:var(--maple)}
+.note{font:13.5px/1.45 "Libre Franklin",sans-serif;color:var(--mute)}
+ol.src{font:14px/1.5 "Libre Franklin",sans-serif;padding-left:1.3em;columns:2 340px;column-gap:36px}
+ol.src li{break-inside:avoid;margin-bottom:6px}
+a{color:var(--spruce)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-weight:400}.stack td:empty{display:none}
+.strip{height:48px}.goal b{font-size:12px}.bar{grid-template-columns:6em minmax(0,1fr) 4.8em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>Vermont's land is in better shape than in 1970. Its water, floodplains and forest edges are where the work is.</h1>
+<p class="lede">The 1970 problems (raw sewage, DDT, acid rain, ski-boom sprawl) were mostly beaten by blunt federal and state rules. The 2026 problems are diffuse: <b>farm and stormwater phosphorus, slow forest fragmentation, floods in the wrong places, and invasive pests</b>. A draft Vermont Conservation Plan came out on November 16, 2026. It mostly counts acres, and acres aren't the main gap.</p>
+
+<div class="strip-box" role="img" aria-label="Vermont's 5.89 million acres by Act 59 class: 4.1% ecological reserve, 4.0% biodiversity conservation, 15.8% managed forest, 2.9% managed farmland, 73.2% not permanently conserved. Goal marks at 30% and 50%.">
+<p class="strip-t">Vermont's 5.89 million acres, mid-2024 Act 59 inventory: 27% permanently conserved</p>
+<div class="strip" id="strip"></div>
+<div class="keyrow" id="key"></div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="n">76%</div><div class="l">forested today (4.52M acres); peaked at 4.63M in 1997</div></div>
+<div class="stat"><div class="n">−80%+</div><div class="l">sulfate in rain at Underhill, about 50 to under 10 µeq/L since the 1980s</div></div>
+<div class="stat"><div class="n">~190k ac</div><div class="l">still needed to hit 30% conserved by 2030</div></div>
+<div class="stat"><div class="n">+3.6°F</div><div class="l">annual average since 1900; precipitation up about 20%</div></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#ledger">Ledger</a><a href="#trees">Trees</a><a href="#water">Water</a><a href="#acid">Acid rain</a><a href="#wild">Wildlife</a><a href="#laws">Laws</a><a href="#plan">The 2026 plan</a><a href="#verdict">New plan?</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="ledger"><div class="wrap">
+<h2>The ledger: most of the 1970 problems were solved, and new ones took their place</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Resource</th><th>Circa 1970</th><th>2026</th><th>Direction</th></tr></thead>
+<tbody id="ledgerRows"></tbody>
+</table></div>
+<p class="note">"Approx." marks figures I couldn't pin to a primary source for exactly 1970. Acid-rain monitoring at Underhill began in the 1980s, so that comparison starts there, not in 1970.</p>
+</div></section>
+
+<section class="band" id="trees" style="background:var(--paper)"><div class="wrap">
+<h2>More trees than 1970, but the long regrowth has stalled into a slow net loss</h2>
+<div class="cols">
+<div>
+<p>In 1970 the forest was still growing back. Hill farms abandoned since the 1800s were turning into woods, and the dairy collapse kept adding more (about 11,200 dairy farms in 1947, roughly 436 in 2025). Forest land peaked at about <b>4.63 million acres in 1997</b> (USDA Forest Inventory and Analysis).</p>
+<p>The trend has since flipped. The current estimate is <b>4.52–4.53 million acres</b>. FIA-based figures put the loss at roughly <b>4,000 to 6,000 acres a year</b>: 27,000 acres net (0.6%) from 2017 to 2023, and about 5,900 acres a year on average since 1997. A 2025 UVM assessment found that the datasets disagree about when the decline started.</p>
+<p>The bigger issue is <b>fragmentation</b>, not total acreage. Driveways, house lots and land split into smaller parcels break up blocks of forest without changing the total much. That damages wildlife habitat and makes timber harvests uneconomic. The forest is also mostly middle-aged: young forest and true old growth are both scarce.</p>
+</div>
+<div>
+<h3>Forest land, millions of acres</h3>
+<div class="bars" id="forestBars"></div>
+<h3>Dairy farms (each one closed meant fields left to regrow)</h3>
+<div class="bars" id="dairyBars"></div>
+<p class="note">The 1970 dairy count is approximate. Census of Agriculture volumes for 1969 and 1974 hold the exact figure.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="water"><div class="wrap">
+<h2>Water: point-source sewage was fixed, and diffuse phosphorus is now the main failure</h2>
+<div class="cols">
+<div class="card"><h3>What changed since 1970</h3>
+<p>The 1972 Clean Water Act paid for sewage treatment plants, so towns stopped piping raw waste into rivers. That was a real and lasting win. What remains is <b>nonpoint pollution</b>: phosphorus washing off farm fields, barnyards, roads, parking lots and eroding stream banks.</p></div>
+<div class="card r"><h3>Lake Champlain today</h3>
+<p>The EPA set the current phosphorus limits (the TMDL) in 2016. The state's own reporting says Vermont is making progress but <b>needs to speed up</b> to meet them. Missisquoi Bay's 2023 phosphorus was the lowest since 1994, but it is still over its limit and still gets toxic blooms. St. Albans Bay and the northeast arm are <b>getting worse</b>, and farm-runoff reductions in the Missisquoi watershed have slowed since 2023.</p></div>
+<div class="card r"><h3>Floods changed the job</h3>
+<p>The 2023 and 2024 floods did an estimated <b>$1 billion</b> in damage and made more than 1,000 homes uninhabitable. Days with over an inch of rain now come <b>40% more often</b> than in the early 1900s, and 2025 then brought a record drought. River corridors and floodplains, the places water needs to spread out, are now as much a conservation priority as mountaintops.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="acid" style="background:var(--paper)"><div class="wrap">
+<h2>Acid rain is largely a success story, with nitrogen and soil calcium still unfinished</h2>
+<div class="cols">
+<div>
+<p>The 1970 Clean Air Act and especially the <b>1990 amendments</b>, whose cap-and-trade program cut sulfur dioxide from Midwest power plants, worked. Sulfate in rain at Underhill fell from about 50 to under 10 µeq/L. Rain pH hit a record high of <b>5.185 in 2018</b>, close to unpolluted rain at about 5.6. Vermont's forest-health indicator for acid deposition scored 4.9 out of 5 in 2023.</p>
+<p>Monitored lakes are <b>chemically recovering</b>: alkalinity and pH have risen over 1980–2017. Published tree-ring work (Kosiba et al., 2018) also shows red spruce growth rebounding since the 2000s.</p>
+</div>
+<div>
+<h3>Still unfinished</h3>
+<p><b>Nitrate</b> has fallen less than sulfate and may have leveled off. <b>Soil and lake calcium</b> is still declining, because decades of acid leached it out and it comes back slowly. Lake <b>aluminum</b> ticked up from 2016 to 2018. Thin soils on the high ridgelines remain the most sensitive. Overall, the problem has gone from an emergency to a slow recovery that only needs continued monitoring.</p>
+<div class="bars" id="acidBars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="wild"><div class="wrap">
+<h2>Wildlife: the DDT-era species came back, and newer threats are tick-borne and imported</h2>
+<div class="cols">
+<div class="card"><h3>Recovered since 1970</h3>
+<p>The last wild adult <b>peregrine falcon</b> in the East was seen in Vermont in 1970. There are now roughly 60 pairs, double the historic estimate. <b>Common loons</b> were listed as endangered in 1978 and delisted in 2005. <b>Bald eagles</b> first nested successfully in 2008 and are now off the state list. Ospreys were restored too.</p></div>
+<div class="card r"><h3>New pressures</h3>
+<p><b>Emerald ash borer</b> was detected in 2018 and threatens every ash tree in the state. Hemlock woolly adelgid is moving north as winters warm. Winter ticks, which thrive in milder winters, are draining the moose herd in the north. Zebra mussels and Eurasian milfoil are established in the lakes. Most of these problems aren't about land at all, so buying land does little against them.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="laws" style="background:var(--paper)"><div class="wrap">
+<h2>Laws: 1970 relied on regulation, and 2026 relies on incentives and easements</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Year</th><th>Law or institution</th><th>What it did</th></tr></thead>
+<tbody id="lawRows"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>The 2026 draft Vermont Conservation Plan: a framework for buying land and easements, with no new regulation</h2>
+<div class="cols">
+<div>
+<p>Act 59 (2023) set goals of <b>30% of Vermont conserved by 2030 and 50% by 2050</b>. The Vermont Housing and Conservation Board (VHCB) and the Agency of Natural Resources (ANR) inventoried <b>1.58 million acres (27%)</b> as already conserved. On November 16, 2026 they released the draft plan for comment: 57 pages, voluntary, and working only with willing sellers. Officials say it does not authorize taking land, zoning or mandatory enrollment.</p>
+<h3>Where the 27% comes from</h3>
+<div class="bars" id="catBars"></div>
+</div>
+<div>
+<h3>Criticism from both sides</h3>
+<p><b>Conservation groups</b> such as Standing Trees say the draft is too weak on biodiversity: only one of its three objectives is about biodiversity. They want large wild reserves on public land and question counting managed land toward the goal.</p>
+<p><b>Farm and property-rights voices</b>, including Rural Vermont's legal memo, the conservation district supervisors' April 2026 report and several columnists, say it treats farms as liabilities, could permanently lock up land and drive up its price, and promotes carbon markets. Some are calling for repeal or a rewrite of Act 59.</p>
+<p><b>The Legislature backed off</b> on regulation in 2026. Act 152 repealed Act 181's planned "Tier 3" Act 250 jurisdiction over critical natural resources and extended interim housing exemptions to 2028. Housing won that round.</p>
+<p class="note">Check vermontconservationplan.com for the comment deadline. I couldn't open the draft itself from this session.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="verdict" style="background:var(--paper)"><div class="wrap">
+<h2>Does Vermont need a new conservation plan? It needs a different one, not just a bigger acreage target</h2>
+<div class="verdict">
+<p><b>My verdict:</b> by most 1970 measures Vermont won. Its air and wildlife have recovered, its sewage is treated and its forest is near a historic high. The acreage goal is the weakest part of the current approach. Getting from 27% to 30% takes about 190,000 acres in four years, or roughly 47,000 a year, and reaching 50% by 2050 takes about 1.37 million more. Counting acres is easy to report, but it doesn't measure whether rivers are cleaner, floods are smaller or forests stay connected.</p>
+<p>The measurable failures today are Lake Champlain phosphorus, homes and roads built in flood paths, and forest parcels being split up. Those call for targeted tools, not a statewide percentage.</p>
+</div>
+<div class="cols" style="margin-top:26px">
+<div class="card"><h3>1. Buy floodplains, not just mountaintops</h3><p>Prioritize river corridors and wetlands that store floodwater and trap phosphorus. They pay off for flood safety, water quality and wildlife at once, and the 2023–24 floods put a price on doing nothing.</p></div>
+<div class="card"><h3>2. Pay for outcomes on farms</h3><p>Pay farmers per pound of phosphorus kept out of the water, and enforce the existing farm rules (the Required Agricultural Practices) where watersheds are getting worse, such as St. Albans Bay. That works better than easements that freeze a farm as it is.</p></div>
+<div class="card"><h3>3. Keep working forests profitable</h3><p>A forest that pays for itself doesn't get split into house lots. Protect Current Use, the property-tax program for managed land, and support mills and markets for low-grade wood. Use easements where land is under the most pressure to fragment.</p></div>
+<div class="card"><h3>4. Put housing in villages</h3><p>Allow dense housing in and around village centers by right. Every home a downtown can't legally hold is a house lot cut out of forest somewhere else, so housing policy is conservation policy.</p></div>
+<div class="card r"><h3>5. Measure results, not acres</h3><p>Track phosphorus loads, connected forest blocks, floodplain area restored, species trends and pest spread. Report those next to the acreage count so the plan can be judged on results.</p></div>
+<div class="card r"><h3>6. Stay voluntary and transparent</h3><p>Willing sellers, public money tracked parcel by parcel, and an honest account of tax-base and land-price effects. Without that, the plan loses the rural support it depends on.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ol class="src" id="srcList"></ol>
+<p class="note">Compiled December 7, 2026 from public reports and news. Advocacy sources on both sides are labelled as such. Figures marked approx. need checking against primary data.</p>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cats=[["Ecological reserve",4.08,"--c1"],["Biodiversity conservation",4.01,"--c2"],["Managed forest / natural",15.78,"--c3"],["Managed farm / open",2.91,"--c4"],["Not permanently conserved",73.22,"--c5"]];
+document.getElementById('strip').innerHTML=cats.map(c=>`<span style="width:${c[1]}%;background:var(${c[2]})" title="${esc(c[0])} ${c[1]}%"></span>`).join('')+`<div class="goal" style="left:30%"><b>30% by 2030</b></div><div class="goal" style="left:50%"><b>50% by 2050</b></div>`;
+document.getElementById('key').innerHTML=cats.map(c=>`<span><i style="background:var(${c[2]})"></i>${esc(c[0])} ${c[1].toFixed(1)}%</span>`).join('');
+
+const ledger=[
+["Forest cover","Still expanding as farms reverted","4.52M acres (76%), peaked in 1997, now losing ~4–6k acres/yr","mixed","Peaked, now slipping"],
+["Permanently conserved land","Mostly national and state forest; land trusts barely existed","1.58M acres (27%)","better","Far more"],
+["Acid rain","Unrecognized and unregulated; peaked in the 1970s–80s","Sulfate down 80%+, record rain pH in 2018","better","Largely fixed"],
+["Rivers and sewage","Raw sewage common","Treated; nonpoint runoff is the main problem","better","Much better"],
+["Lake Champlain phosphorus","Rising with farm intensification","2016 limits not on pace; some bays worse","worse","Behind target"],
+["Raptors and loons","Peregrine gone from the East, eagles not nesting","Peregrines ~60 pairs, eagles and loons delisted","better","Recovered"],
+["Invasive pests","Few","Emerald ash borer (2018), hemlock adelgid, winter tick","worse","New threat"],
+["Climate and floods","Baseline","+3.6°F since 1900, 40% more heavy-rain days, $1B in floods 2023–24","worse","New threat"],
+["People","444,330 (1970 census)","About 648,000","mixed","+46%"],
+["Dairy farms","Roughly 4,000 (approx.)","About 436 (2025)","mixed","−89% (approx.)"]];
+document.getElementById('ledgerRows').innerHTML=ledger.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="tag ${r[3]}">${esc(r[4])}</span></td></tr>`).join('');
+
+const bars=(id,rows,max,unit)=>document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><div class="tr"><span class="${r[2]||''}" style="width:${(r[1]/max*100).toFixed(1)}%"></span></div><span class="v">${esc(r[3]??r[1]+unit)}</span></div>`).join('');
+bars('forestBars',[["Peak, 1997",4.63],["2024",4.52],["Non-forest",1.37,"red"]],5.89," M");
+bars('dairyBars',[["1947",11206,"","11,206"],["~1970",4000,"","~4,000"],["2006",1138,"","1,138"],["2019",658,"","658"],["2025",436,"red","436"]],11206,"");
+bars('acidBars',[["Sulfate, 1980s",50,"red","~50 µeq/L"],["Sulfate, now",9,"","<10 µeq/L"]],50,"");
+bars('catBars',[["Reserve",4.08,"","4.1%"],["Biodiversity",4.01,"","4.0%"],["Mgd forest",15.78,"","15.8%"],["Mgd farm",2.91,"","2.9%"],["2030 goal",30,"red","30%"]],50,"");
+
+const laws=[["1968","Billboard ban","Kept roadside views free of billboards; still in force"],["1970","Act 250","Statewide development review, a reaction to the ski and second-home boom"],["1970/1990","Clean Air Act and 1990 amendments","Sulfur cap-and-trade that ended most acid rain"],["1972","Clean Water Act; Vermont bottle bill","Paid for sewage plants; container deposits cut litter"],["1977","Vermont Land Trust founded","Brought in private conservation easements"],["1978","Current Use program","Lower property taxes for managed forest and farmland; about 2.5M acres enrolled"],["1987","VHCB created","State funding for both conservation and affordable housing"],["2015","Act 64 (Clean Water Act)","Farm practice rules and stormwater permits, with the 2016 lake limits"],["2023","Act 59","Goals of 30% conserved by 2030 and 50% by 2050; voluntary"],["2024","Act 181","Act 250 reform built on location tiers"],["2026","Act 152","Repealed Tier 3 natural-resource jurisdiction and extended housing exemptions"],["Nov 2026","Draft Vermont Conservation Plan","Out for public comment"]];
+document.getElementById('lawRows').innerHTML=laws.map(r=>`<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+const src=[["VHCB Act 59 Phase I inventory","https://vhcb.org/wp-content/uploads/2025/06/Act59_Phase-I-inventory.pdf"],["VHCB: 30 by 30 (Act 59)","https://vhcb.org/conservation/act-59/"],["Vermont Conservation Plan (draft site)","https://vermontconservationplan.com/"],["Audubon VT: draft plan release","https://audubon.org/vermont/news/act-59-vermont-conservation-plan-release-provides-pathways-toward-resilience"],["USDA FIA: Forest land use of Vermont (slides, 2024)","https://legislature.vermont.gov/Documents/2024/WorkGroups/House%20Environment/Bills/H.687/Witness%20Testimony/H.687~Randall%20Morin~Forest%20Land%20Use%20of%20Vermont-%20Status%20and%20Trends%20from%20Forest%20Inventory%20and%20Analysis%20-%20Slides~1-31-2024.pdf"],["UVM Vermont forest cover assessment","https://www.uvm.edu/d10-files/documents/2026-01/VTForestCoverAssessment.pdf"],["Zaino, forest fragmentation testimony (2026)","https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Environment/Bills/S.325/Witness%20Testimony/S.325~Robert%20Zaino~Forest%20Fragmentation%20Presentation~4-16-2026.pdf"],["FEMC: acid deposition indicator","https://www.uvm.edu/femc/indicators/vt/stressors/acid-deposition"],["FEMC: lake water quality update 2018","https://www.uvm.edu/femc/products/long_term_update/2018/vermont/water_quality"],["Vermont Climate Assessment (UVM Gund)","https://www.uvm.edu/gund/vca/executive-summary"],["Vermont Public: 'Vermont is not a climate refuge'","https://www.vermontpublic.org/local-news/2026-10-23/vermont-not-climate-refuge-uvm-researchers-release-new-climate-assessment"],["VT DEC Clean Water Initiative 2024 report","https://dec.vermont.gov/sites/dec/files/documents/Clean%20Water%20Initiative%202024%20Performance%20Report_0.pdf"],["EPA: Lake Champlain phosphorus TMDL","https://epa.gov/tmdl/lake-champlain-phosphorus-tmdl-commitment-clean-water"],["ProPublica / Seven Days: cleanup falling behind","https://www.propublica.org/article/lake-champlain-algae-bloom-cyanobacteria-water-pollution-vermont"],["Lake Champlain Committee: phosphorus status","https://www.lakechamplaincommittee.org/learn/lake-look/where-do-we-stand-with-phosphorus-reductions-for-lake-champlain"],["Vermont dairy industry (Wikipedia)","https://en.wikipedia.org/wiki/Vermont_dairy_industry"],["UVM Extension Dairy Update tables","https://www.uvm.edu/d10-files/documents/2026-10/October-2026-Dairy-Update-remediated.pdf"],["Audubon VT: peregrine and eagle monitoring","https://www.audubon.org/vermont/projects/peregrine-falcon-and-bald-eagle-monitoring-vermont"],["Vermont Public: eagles off endangered list","https://www.vermontpublic.org/vpr-news/2021-04-26/eagles-set-to-soar-off-state-endangered-species-list-after-years-of-steady-recovery"],["Act 152 (2026) as enacted","https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT152/ACT152%20As%20Enacted.pdf"],["DHCD 2026 legislative summary","https://outside.vermont.gov/agency/ACCD/ACCD_Web_Docs/CD/CPR/Resources-and-Rules/DCHD-CPR-2026-Legislative%20Summary.pdf"],["Standing Trees comment campaign (advocacy)","https://www.standingtrees.org/post/take-action-last-best-chance-to-speak-up-for-a-principled-science-based-vermont-conservation-pla"],["Rural Vermont / VLS memo on Act 59 (advocacy)","https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Agriculture/Farming/Rural%20Vermont/W~Caroline%20Sherman-Gordon~30x30%20Act%2059%20Implementation~1-16-2025.pdf"],["MacIsaac Highland: 'Fortress Conservation' (opinion)","https://macisaachighland.substack.com/p/vhcbs-act-59-plan-is-fortress-conservation"],["ByteWire: draft plan release","https://bytewire.news/vermont-releases-draft-conservation-plan-aiming-for-30-land-protection-by-2030/"]];
+document.getElementById('srcList').innerHTML=src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
