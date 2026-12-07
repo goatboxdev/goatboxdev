@@ -70,6 +70,7 @@ td:first-child{font-weight:600}
 .bar .v{text-align:right;white-space:nowrap;font-weight:600}
 @keyframes grow{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.bar .tr span{animation:none}}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 32px}.qa h3{color:var(--spruce)}.qa p{font-size:16px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
 .card{border-top:3px solid var(--spruce);padding-top:12px}
 .card.r{border-top-color:var(--maple)}
@@ -106,10 +107,15 @@ a{color:var(--spruce)}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#ledger">Ledger</a><a href="#trees">Trees</a><a href="#cutting">Who's cutting?</a><a href="#water">Water</a><a href="#acid">Acid rain</a><a href="#wild">Wildlife</a><a href="#laws">Laws</a><a href="#plan">The 2026 plan</a><a href="#thirty">30x30 origins</a><a href="#verdict">New plan?</a><a href="#sources">Sources</a>
+<a href="#answers">Short answers</a><a href="#ledger">Ledger</a><a href="#trees">Trees</a><a href="#cutting">Who's cutting?</a><a href="#water">Water</a><a href="#floods">Floods</a><a href="#acid">Acid rain</a><a href="#wild">Wildlife</a><a href="#laws">Laws</a><a href="#plan">The 2026 plan</a><a href="#thirty">30x30 origins</a><a href="#verdict">New plan?</a><a href="#caveats">Caveats</a><a href="#sources">Sources</a>
 </nav>
 
-<section class="band" id="ledger"><div class="wrap">
+<section class="band" id="answers"><div class="wrap">
+<h2>Short answers to the questions that started this</h2>
+<div class="qa"><div><h3>What actually changed since 1970?</h3><p>The 1970 problems (raw sewage, DDT, acid rain, ski-boom sprawl) were largely solved by blunt rules: the Clean Water Act, the DDT ban, the 1990 Clean Air Act amendments, and Act 250. Dairy farms fell from about 4,000 to about 436, and forest took over the abandoned pasture. Population grew from 444,330 to about 648,000.</p></div><div><h3>More or fewer trees?</h3><p>More than in 1970. Forest peaked at about 4.63 million acres in 1997 and is about 4.52 million (76%) today. The small net decline may be within the survey&#x27;s margin of error, and much of it is tax reclassification and one-off house lots, not logging. Logging doesn&#x27;t count as loss.</p></div><div><h3>More or less protected land and water?</h3><p>Far more. About 1.58 million acres (27%) is permanently conserved, versus mostly just national and state forest in 1970. Water law expanded a lot (Clean Water Act, wetland rules, shoreland protection, Act 64). Lake Champlain phosphorus is still behind its 2016 targets.</p></div><div><h3>How&#x27;s acid rain doing?</h3><p>Mostly fixed. Sulfate in rain is down 80%+ since the 1980s, rain pH hit a record high in 2018, lakes are recovering and red spruce growth has rebounded. Nitrogen and lost soil calcium are unfinished.</p></div><div><h3>What needs more conservation?</h3><p>Not acreage. The real failures are farm and stormwater phosphorus, homes and roads in flood paths, a few specific road crossings and culverts, invasive pests, and a housing shortage.</p></div><div><h3>Does forest fragmentation justify the plan?</h3><p>For wildlife, mostly no. Vermont isn&#x27;t building new roads, driveways see a few cars a day, and bear, bobcat, fisher and fox are thriving. Real harm is local: busy road crossings, bad culverts, and a few rare species such as the spotted turtle.</p></div><div><h3>Where did 30x30 and 50 by 2050 come from?</h3><p>A global campaign: E.O. Wilson&#x27;s Half-Earth idea, the 2019 &quot;Global Deal for Nature&quot; paper, the High Ambition Coalition, the UN&#x27;s 2022 biodiversity framework, and Biden&#x27;s 2021 &quot;America the Beautiful.&quot; Vermont&#x27;s environmental groups brought it in through Act 59 (2023), which Governor Scott let pass without his signature after vetoing a similar bill in 2022.</p></div><div><h3>What has it cost, and why private land?</h3><p>Planning ran on a $1 million federal grant plus a small state appropriation. There is no official price for the land itself. Public land is already counted as conserved, so nearly every new acre has to be private, roughly four-fifths of the state.</p></div><div><h3>Is the state giving its own land back to nature?</h3><p>Proposed: H.276 would make about 268,000 acres of state land ecological reserves. I couldn&#x27;t confirm whether it passed.</p></div><div><h3>Is flooding a real reason?</h3><p>Floods are old (1927 is still the record). Damage is high because towns, roads and homes sit in floodplains, including the state&#x27;s own $130–160 million Waterbury complex, rebuilt there after Irene only six inches above the 100-year line. Flooding supports buyouts, river-corridor rules and maintaining the dams, not a statewide acreage goal.</p></div><div><h3>Does Vermont need a new plan?</h3><p>A different one: targeted fixes with measured results, not a borrowed percentage. See the verdict below.</p></div></div>
+</div></section>
+
+<section class="band" id="ledger" style="background:var(--paper)"><div class="wrap">
 <h2>The ledger: most of the 1970 problems were solved, and new ones took their place</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Resource</th><th>Circa 1970</th><th>2026</th><th>Direction</th></tr></thead>
@@ -118,7 +124,7 @@ a{color:var(--spruce)}
 <p class="note">"Approx." marks figures I couldn't pin to a primary source for exactly 1970. Acid-rain monitoring at Underhill began in the 1980s, so that comparison starts there, not in 1970.</p>
 </div></section>
 
-<section class="band" id="trees" style="background:var(--paper)"><div class="wrap">
+<section class="band" id="trees"><div class="wrap">
 <h2>More trees than 1970, but the long regrowth has stalled into a slow net loss</h2>
 <div class="cols">
 <div>
@@ -136,7 +142,7 @@ a{color:var(--spruce)}
 </div>
 </div></section>
 
-<section class="band" id="cutting"><div class="wrap">
+<section class="band" id="cutting" style="background:var(--paper)"><div class="wrap">
 <h2>Who's cutting the trees? Mostly nobody: the "loss" is scattered house lots, reclassification, and regrowth running out</h2>
 <div class="cols">
 <div class="card"><h3>Logging isn't counted as loss</h3>
@@ -160,19 +166,34 @@ a{color:var(--spruce)}
 </div></section>
 
 <section class="band" id="water"><div class="wrap">
-<h2>Water: point-source sewage was fixed, and diffuse phosphorus is now the main failure</h2>
+<h2>Water: point-source sewage was fixed, and farm and stormwater phosphorus is now the main failure</h2>
 <div class="cols">
 <div class="card"><h3>What changed since 1970</h3>
 <p>The 1972 Clean Water Act paid for sewage treatment plants, so towns stopped piping raw waste into rivers. That was a real and lasting win. What remains is <b>nonpoint pollution</b>: phosphorus washing off farm fields, barnyards, roads, parking lots and eroding stream banks.</p></div>
 <div class="card r"><h3>Lake Champlain today</h3>
 <p>The EPA set the current phosphorus limits (the TMDL) in 2016. The state's own reporting says Vermont is making progress but <b>needs to speed up</b> to meet them. Missisquoi Bay's 2023 phosphorus was the lowest since 1994, but it is still over its limit and still gets toxic blooms. St. Albans Bay and the northeast arm are <b>getting worse</b>, and farm-runoff reductions in the Missisquoi watershed have slowed since 2023.</p></div>
-<div class="card r"><h3>Floods: an old problem, made costly by where we built</h3>
-<p>Vermont has always flooded. The 1927 flood killed 84 people and is still the record at many gauges, including the Winooski at Montpelier, where 2023 came second. Big floods also hit in 1938, 1973 and 2011 (Irene). The 2023–24 floods did an estimated <b>$1 billion</b> in damage and left more than 1,000 homes uninhabitable, largely because towns, roads and homes sit in floodplains. Mills put the towns on the rivers, and later building filled in around them. The flood control dams built after 1927 at Waterbury, Wrightsville and East Barre likely kept 2023 below 1927. Rain has increased somewhat: days with over an inch of rain are about <b>40% more common</b> than in the early 1900s, though year-to-year swings are large and near-term trends aren't statistically significant. The fix is moving people and property out of the way: buy out homes that flood repeatedly, keep new building out of river corridors, maintain the dams, and size bridges and culverts for big storms. Conserving forest elsewhere in a 76%-wooded state does little for a town's flood crest.</p>
-<p><b>"100-year flood" is misleading.</b> It means a 1% chance every year, not one flood a century. Over a 30-year mortgage that's about a <b>26%</b> chance of at least one, and over a building's 100-year life about <b>63%</b>. Many Vermont flood maps are decades old, and much of Vermont's flood damage comes from fast water tearing out banks, roads and foundations, often outside mapped flood zones. That's why the state began mapping river corridors after Irene. Against those odds, the Waterbury complex's six inches above the 100-year line is a thin margin; one to two feet is common practice, and critical buildings often get more.</p></div>
+
+<div class="card"><h3>Protected waters: more rules on paper than in 1970</h3>
+<p>Vermont added wetland rules (1990), a Shoreland Protection Act for lakeshores (2014), Act 64's farm and stormwater rules (2015), and stronger use of its Outstanding Resource Waters and higher water-class designations. Point sources are largely handled. The gap is enforcement and results on farm and stormwater runoff, not a shortage of protective law. Conserving more land doesn't fix it either: a farm under easement can still lose phosphorus. <span class="note">(Law dates from my own knowledge, not checked against sources today.)</span></p></div>
 </div>
 </div></section>
 
-<section class="band" id="acid" style="background:var(--paper)"><div class="wrap">
+<section class="band" id="floods" style="background:var(--paper)"><div class="wrap">
+<h2>Floods: an old problem, made costly by where Vermont built</h2>
+<div class="cols">
+<div><p>Vermont has always flooded. The 1927 flood killed 84 people and is still the record at many gauges, including the Winooski at Montpelier, where 2023 came second. Big floods also hit in 1938, 1973 and 2011 (Irene). The 2023–24 floods did an estimated <b>$1 billion</b> in damage and left more than 1,000 homes uninhabitable, largely because towns, roads and homes sit in floodplains. Mills put the towns on the rivers, and later building filled in around them. The flood control dams built after 1927 at Waterbury, Wrightsville and East Barre likely kept 2023 below 1927. Rain has increased somewhat: days with over an inch of rain are about <b>40% more common</b> than in the early 1900s, though year-to-year swings are large and near-term trends aren't statistically significant. The fix is moving people and property out of the way: buy out homes that flood repeatedly, keep new building out of river corridors, maintain the dams, and size bridges and culverts for big storms. Conserving forest elsewhere in a 76%-wooded state does little for a town's flood crest.</p>
+<p><b>"100-year flood" is misleading.</b> It means a 1% chance every year, not one flood a century. Over a 30-year mortgage that's about a <b>26%</b> chance of at least one, and over a building's 100-year life about <b>63%</b>. Many Vermont flood maps are decades old, and much of Vermont's flood damage comes from fast water tearing out banks, roads and foundations, often outside mapped flood zones. That's why the state began mapping river corridors after Irene. Against those odds, the Waterbury complex's six inches above the 100-year line is a thin margin; one to two feet is common practice, and critical buildings often get more.</p></div>
+<div>
+<h3>Odds of at least one "100-year flood"</h3>
+<div class="bars" id="floodBars"></div>
+<h3>Major Vermont floods</h3>
+<p>1927 (84 deaths, still the record at many gauges) · 1938 hurricane · 1973 · 2011 Irene · July 2023 · July 2024. The 2023 crest of the Winooski at Montpelier was the second highest on record, behind 1927.</p>
+<p class="note">The 1927 death toll and 2023 crest ranking are from my own knowledge, not checked against a source today.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="acid"><div class="wrap">
 <h2>Acid rain is largely a success story, with nitrogen and soil calcium still unfinished</h2>
 <div class="cols">
 <div>
@@ -187,7 +208,7 @@ a{color:var(--spruce)}
 </div>
 </div></section>
 
-<section class="band" id="wild"><div class="wrap">
+<section class="band" id="wild" style="background:var(--paper)"><div class="wrap">
 <h2>Wildlife: the DDT-era species came back, and newer threats are tick-borne and imported</h2>
 <div class="cols">
 <div class="card"><h3>Recovered since 1970</h3>
@@ -197,7 +218,7 @@ a{color:var(--spruce)}
 </div>
 </div></section>
 
-<section class="band" id="laws" style="background:var(--paper)"><div class="wrap">
+<section class="band" id="laws"><div class="wrap">
 <h2>Laws: 1970 relied on regulation, and 2026 relies on incentives and easements</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Year</th><th>Law or institution</th><th>What it did</th></tr></thead>
@@ -205,7 +226,7 @@ a{color:var(--spruce)}
 </table></div>
 </div></section>
 
-<section class="band" id="plan"><div class="wrap">
+<section class="band" id="plan" style="background:var(--paper)"><div class="wrap">
 <h2>The 2026 draft Vermont Conservation Plan: a framework for buying land and easements, with no new regulation</h2>
 <div class="cols">
 <div>
@@ -258,7 +279,17 @@ a{color:var(--spruce)}
 </div>
 </div></section>
 
-<section class="band" id="sources"><div class="wrap">
+<section class="band" id="caveats"><div class="wrap">
+<h2>Caveats: what's solid, what's soft, and how this report changed</h2>
+<div class="cols">
+<div class="card"><h3>Solid</h3><p>Act 59 inventory figures (1.58M acres, 27%, the category split and the ~190,000-acre gap). FIA forest estimates and their 1997 peak. Acid-deposition monitoring at Underhill. Bear population estimates. The 2026 Vermont Climate Assessment. Act 59, Act 152, and the governor's 2023 letter.</p></div>
+<div class="card r"><h3>Soft or from memory</h3><p>The 1970 dairy farm count (~4,000). The 1927 death toll and 2023 crest ranking. Law dates for wetlands and shoreland rules. Research cited without a link (Marsh 2005, Ortega and Capen, Kosiba 2018). The private-land share (~80%). The marten's limiting factors. The 1,500 to 12,500 acres/year range of forest-loss estimates.</p></div>
+<div class="card r"><h3>Couldn't access</h3><p>The draft plan itself, its comment deadline, the full Act 59 inventory slides, and the full advocacy posts. This session's network blocked those sites. H.276's status and how the Waterbury complex fared in 2023 are unconfirmed.</p></div>
+<div class="card"><h3>How the report changed</h3><p>The first draft treated forest fragmentation and floods as settled justifications, taken from agency and advocacy framing. Under questioning those claims were tested, and the report was revised: fragmentation doesn't hold up as a statewide wildlife case, and floods are an old risk made costly by where things were built. Points kept after testing: spotted turtles at road crossings, and a modest measured increase in heavy rain.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="sources" style="background:var(--paper)"><div class="wrap">
 <h2>Sources</h2>
 <ol class="src" id="srcList"></ol>
 <p class="note">Compiled December 7, 2026 from public reports and news. Advocacy sources on both sides are labelled as such. Figures marked approx. need checking against primary data.</p>
@@ -287,6 +318,7 @@ document.getElementById('ledgerRows').innerHTML=ledger.map(r=>`<tr><td>${esc(r[0
 const bars=(id,rows,max,unit)=>document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><div class="tr"><span class="${r[2]||''}" style="width:${(r[1]/max*100).toFixed(1)}%"></span></div><span class="v">${esc(r[3]??r[1]+unit)}</span></div>`).join('');
 bars('forestBars',[["Peak, 1997",4.63],["2024",4.52],["Non-forest",1.37,"red"]],5.89," M");
 bars('dairyBars',[["1947",11206,"","11,206"],["~1970",4000,"","~4,000"],["2006",1138,"","1,138"],["2019",658,"","658"],["2025",436,"red","436"]],11206,"");
+bars('floodBars',[["1 year",1,"","1%"],["10 years",9.6,"","10%"],["30-yr mortgage",26,"red","26%"],["100 years",63,"red","63%"]],100,"");
 bars('acidBars',[["Sulfate, 1980s",50,"red","~50 µeq/L"],["Sulfate, now",9,"","<10 µeq/L"]],50,"");
 bars('catBars',[["Reserve",4.08,"","4.1%"],["Biodiversity",4.01,"","4.0%"],["Mgd forest",15.78,"","15.8%"],["Mgd farm",2.91,"","2.9%"],["2030 goal",30,"red","30%"]],50,"");
 
